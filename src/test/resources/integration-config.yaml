@@ -1,0 +1,104 @@
+apiVersion: v1.0.0
+id: order-integration
+name: Order Management Integration
+description: |
+  Полная интеграция для управления заказами.
+  Демонстрирует все типы полей и комбинации конфигурации.
+
+data:
+  description: Каноническая модель данных заказа
+  fields:
+    # --- Строковый тип ---
+    orderId:
+      type: string
+    customerName:
+      type: string
+    email:
+      type: string
+    status:
+      type: string
+
+    # --- Числовой тип ---
+    totalAmount:
+      type: number
+    quantity:
+      type: number
+
+    # --- Булевый тип ---
+    isPriority:
+      type: boolean
+    isGift:
+      type: boolean
+
+    # --- Объект с вложенными полями ---
+    shippingAddress:
+      type: object
+      fields:
+        street:
+          type: string
+        city:
+          type: string
+        zipCode:
+          type: string
+        country:
+          type: string
+
+    # --- Вложенный объект (объект внутри объекта) ---
+    customer:
+      type: object
+      fields:
+        id:
+          type: string
+        phone:
+          type: string
+        preferences:
+          type: object
+          fields:
+            newsletter:
+              type: boolean
+            currency:
+              type: string
+
+    # --- Объект с числовыми и строковыми полями ---
+    items:
+      type: object
+      fields:
+        sku:
+          type: string
+        price:
+          type: number
+        weight:
+          type: number
+        inStock:
+          type: boolean
+
+integrations:
+  # --- Интеграция с полным набором полей (url, method, headers, params, body) ---
+  erp-system:
+    description: Интеграция с ERP-системой для обработки заказов
+
+    request:
+      url: https://erp.example.com/api/v2/orders
+      method: POST
+      headers:
+        Content-Type: application/json
+        Authorization: Bearer ${erp.token}
+        X-Source-System: loom
+      params:
+        source: web
+        sync: true
+        validate: true
+      body:
+        fields:
+          order:
+            type: object
+            fields:
+              id:
+                type: string
+                value: ${order.orderId}
+              number:
+                type: number
+                value : ${order.number}
+          person:
+            type: string
+            value: ${order.customer}
