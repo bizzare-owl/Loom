@@ -1,6 +1,8 @@
 package com.github.bizzareowl.loom.integrations.pipeline.mapping;
 
 import com.github.bizzareowl.loom.integrations.config.CanonicalData;
+import com.github.bizzareowl.loom.integrations.config.CanonicalDataField;
+import com.github.bizzareowl.loom.integrations.config.DataFieldType;
 import com.github.bizzareowl.loom.integrations.pipeline.accessor.CanonicalDataAccessor;
 import lombok.RequiredArgsConstructor;
 import tools.jackson.databind.ObjectMapper;
@@ -14,38 +16,31 @@ public class CanonicalMapper {
     private final CanonicalData canonicalDataConfiguration;
 
     public CanonicalDataAccessor mapRawDataToAccessor(Map<String, Object> rawData) {
-        // 1. check the data structure to satisfy configuration
-        // 2. map rawdata to JSON
-        // 3. instantiate canonical data accessor
-        return null;
+        checkIfRequestBodySatisfiesCanonicalDataConfiguration(rawData, canonicalDataConfiguration.fields());
+        String requestBodyJson = objectMapper.writeValueAsString(rawData);
+        return new CanonicalDataAccessor(requestBodyJson);
     }
 
-    /* Difference between canonical data config and actual JSON
-     *
-     *  fields:
-     *       field1:
-     *         type: string
-     *       field2:
-     *         type: number
-     *       field3:
-     *          type: object
-     *          fields:
-     *            field1:
-     *              type: string
-     *            bong:
-     *              type: string
-     *
-     *     CanonicalDataField (name, fields)
-     *
-     *  {
-     *      "field1": "value",
-     *      "field2": "value",
-     *      "field3": {
-     *          "field1": "value",
-     *          "bong": "value"
-     *      }
-     *  }
-     *
-     */
+    @SuppressWarnings("unchecked")
+    private void checkIfRequestBodySatisfiesCanonicalDataConfiguration(Map<String, Object> rawData, Map<String, CanonicalDataField> canonicalDataFields) {
+        canonicalDataFields.forEach((fieldName, fieldData) -> {
+            if (!rawData.containsKey(fieldName)) {
+                throw new InvalidRequestBodyException("Request body must contain field '" + fieldName + "' to satisfy canonical data mapping");
+            }
+
+            Object rawDataField = rawData.get(fieldName);
+            if (rawDataField instanceof Map && fieldData.type() == DataFieldType.OBJECT) {
+                checkIfRequestBodySatisfiesCanonicalDataConfiguration((Map<String, Object>) rawData.get(fieldName), fieldData.fields());
+                return;
+            }
+
+            if (!(rawDataField instanceof Number && fieldData.type() == DataFieldType.NUMBER ||
+                    rawDataField instanceof Boolean && fieldData.type() == DataFieldType.BOOLEAN ||
+                    rawDataField instanceof String && fieldData.type() == DataFieldType.STRING)) {
+                throw new InvalidRequestBodyException("Field '" + fieldName + "' must have type " + fieldData.type());
+            }
+
+        });
+    }
 
 }

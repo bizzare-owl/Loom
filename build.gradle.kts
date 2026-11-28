@@ -20,6 +20,7 @@ repositories {
 
 dependencies {
     implementation("tools.jackson.core:jackson-databind:3.0.0")
+    implementation("com.jayway.jsonpath:json-path:3.0.0")
 
     implementation("org.springframework.boot:spring-boot-starter")
     compileOnly("org.projectlombok:lombok")
