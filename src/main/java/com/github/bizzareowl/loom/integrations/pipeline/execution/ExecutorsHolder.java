@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
+/// Class for holding executors for integration. It provides special utilities and functions for execute
+/// requests of specific integrations
 @RequiredArgsConstructor
 public class ExecutorsHolder {
 
