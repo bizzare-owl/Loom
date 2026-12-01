@@ -12,7 +12,7 @@ class CanonicalMapperTest {
 
     @Test
     void test_for_canonicalMapper() {
-        CanonicalMapper canonicalMapper = new CanonicalMapper(new ObjectMapper(), new CanonicalData(
+        CanonicalMapper canonicalMapper = new CanonicalMapper(new CanonicalData(
                 null, Map.of("fieldObject", new CanonicalDataField(
                         "fieldObject", DataFieldType.OBJECT, Map.of("f1", new CanonicalDataField("f1", DataFieldType.NUMBER, Map.of()))
                 ), "fieldNonObject", new CanonicalDataField("fieldNonObject", DataFieldType.BOOLEAN, Map.of())))

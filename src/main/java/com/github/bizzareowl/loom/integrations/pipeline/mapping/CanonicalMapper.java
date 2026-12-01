@@ -9,10 +9,12 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
 
+/// ### Purpose
+/// Mapping request body to {@link CanonicalDataAccessor canonical accessor} instance that can get values from body via JSON Path
 @RequiredArgsConstructor
 public class CanonicalMapper {
 
-    private final ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper = new ObjectMapper();
     private final CanonicalData canonicalDataConfiguration;
 
     public CanonicalDataAccessor mapRawDataToAccessor(Map<String, Object> rawData) {
