@@ -1,11 +1,12 @@
 package com.github.bizzareowl.loom.config;
 
+import com.github.bizzareowl.loom.config.properties.PipelineDispatcherProperties;
 import com.github.bizzareowl.loom.integrations.config.LoomIntegration;
 import com.github.bizzareowl.loom.integrations.config.parser.YamlIntegrationConfigParser;
 import com.github.bizzareowl.loom.integrations.pipeline.IntegrationPipeline;
 import com.github.bizzareowl.loom.integrations.pipeline.PipelineDispatcher;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ResourceLoader;
@@ -16,14 +17,15 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Configuration
+@EnableConfigurationProperties(PipelineDispatcherProperties.class)
 @RequiredArgsConstructor
 public class PipelineDispatcherConfiguration {
 
     private final ResourceLoader resourceLoader;
 
     @Bean
-    public PipelineDispatcher pipelineDispatcher(@Value("application.integration-configs-paths") List<String> paths) {
-        Map<String, IntegrationPipeline> pipelinesMap = getConfiguredIntegrationPipeline(paths);
+    public PipelineDispatcher pipelineDispatcher(PipelineDispatcherProperties pipelineDispatcherProperties) {
+        Map<String, IntegrationPipeline> pipelinesMap = getConfiguredIntegrationPipeline(pipelineDispatcherProperties.integrationConfigsPaths());
         return new PipelineDispatcher(pipelinesMap);
     }
 

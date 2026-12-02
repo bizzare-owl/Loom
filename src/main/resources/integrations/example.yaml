@@ -1,0 +1,12 @@
+apiVersion: v1
+id: min-id
+name: Min Integration
+data:
+  fields:
+     field1:
+       type: string
+integrations:
+  int-1:
+    request:
+      url: http://example.com/api
+      method: GET
