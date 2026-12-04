@@ -15,7 +15,7 @@ public class IntegrationsGateway {
     private final PipelineDispatcher pipelineDispatcher;
 
     @PostMapping("/{integrationName}")
-    public void executeIntegrationActions(@PathVariable String integrationName, @RequestBody Map<String, Object> body, HttpServletResponse response) {
+    public void executeIntegrationActions(@PathVariable String integrationName, @RequestBody(required = false) Map<String, Object> body, HttpServletResponse response) {
         try {
             pipelineDispatcher.dispatchByName(integrationName).execute(body);
             response.setStatus(200);

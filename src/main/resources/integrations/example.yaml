@@ -3,10 +3,33 @@ id: min-id
 name: Min Integration
 data:
   fields:
-     field1:
-       type: string
+    field1:
+      type: string
 integrations:
   int-1:
     request:
-      url: http://example.com/api
-      method: GET
+      url: https://httpbin.org/anything
+      method: POST
+      headers:
+        Content-Type: application/json
+        accept: application/json
+      body:
+        fields:
+          id:
+            type: number
+            value: '0'
+          category:
+            type: object
+            fields:
+              id:
+                type: number
+                value: '0'
+              name:
+                type: string
+                value: "string"
+          name:
+            type: string
+            value: "dog"
+          status:
+            type: string
+            value: $.field1
