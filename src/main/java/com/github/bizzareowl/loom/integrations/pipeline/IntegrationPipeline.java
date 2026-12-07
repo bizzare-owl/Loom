@@ -7,9 +7,11 @@ import com.github.bizzareowl.loom.integrations.pipeline.execution.Executor;
 import com.github.bizzareowl.loom.integrations.pipeline.execution.ExecutorsHolder;
 import com.github.bizzareowl.loom.integrations.pipeline.mapping.CanonicalMapper;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;
 
+@Slf4j
 @RequiredArgsConstructor
 public class IntegrationPipeline {
 
@@ -32,6 +34,7 @@ public class IntegrationPipeline {
     }
 
     public void execute(Map<String, Object> rawData) {
+        log.info("Executing integration {} with id {}", name, id);
         CanonicalDataAccessor accessor = canonicalMapper.mapRawDataToAccessor(rawData);
         executorsHolder.execute(accessor);
     }

@@ -5,12 +5,14 @@ import com.github.bizzareowl.loom.integrations.config.CanonicalDataField;
 import com.github.bizzareowl.loom.integrations.config.DataFieldType;
 import com.github.bizzareowl.loom.integrations.pipeline.accessor.CanonicalDataAccessor;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
 
 /// ### Purpose
 /// Mapping request body to {@link CanonicalDataAccessor canonical accessor} instance that can get values from body via JSON Path
+@Slf4j
 @RequiredArgsConstructor
 public class CanonicalMapper {
 

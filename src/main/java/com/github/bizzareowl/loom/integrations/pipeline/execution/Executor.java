@@ -53,7 +53,7 @@ public class Executor {
             httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString()).thenApply(HttpResponse::body).thenAccept(System.out::println);
 
         } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
+            throw new InvalidIntegrationRequestURLException("Invalid integration request URL has been configured", e);
         }
     }
 

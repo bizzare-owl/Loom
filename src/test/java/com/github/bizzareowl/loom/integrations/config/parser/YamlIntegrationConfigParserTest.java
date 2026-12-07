@@ -1,6 +1,5 @@
 package com.github.bizzareowl.loom.integrations.config.parser;
 
-import com.github.bizzareowl.loom.ai.AIGenerated;
 import com.github.bizzareowl.loom.integrations.config.*;
 import org.junit.jupiter.api.Test;
 
@@ -11,10 +10,6 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@AIGenerated(
-        reviewed = true,
-        reviewer = "bizzare-owl"
-)
 class YamlIntegrationConfigParserTest {
 
     @Test
